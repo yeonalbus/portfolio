@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李俊熙 — 产品作品集 | AI 产品经理 / 产品经理</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2b5b84;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg-page: #f3f5f8;
+      --bg-soft: #f8fafc;
+      --bg-cut: #fff8f1;
+      --border-cut: #fed7aa;
+      --text-cut: #9a3412;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 12mm 12mm 12mm;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg-page);
+      line-height: 1.55;
+      font-size: 14px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .hero {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 28px 30px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(30, 58, 95, 0.05);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero-role {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-print:hover {
+      background: var(--accent);
+    }
+
+    .hero-pitch {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #111827;
+      background: var(--bg-soft);
+      border-left: 3px solid var(--primary);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .metric-card {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 5px;
+      padding: 12px 14px;
+    }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .metric-footnote {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section Title */
+    .section-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 26px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Case Card */
+    .case-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .case-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #eef4fa;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .case-block {
+      background: var(--bg-soft);
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 11px 14px;
+    }
+
+    .case-block.full {
+      grid-column: 1 / -1;
+    }
+
+    .case-block.cut {
+      background: var(--bg-cut);
+      border-color: var(--border-cut);
+    }
+
+    .block-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .case-block.cut .block-label {
+      color: var(--text-cut);
+    }
+
+    .block-text {
+      font-size: 13.2px;
+      color: var(--text);
+    }
+
+    .block-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .block-list li {
+      position: relative;
+      padding-left: 13px;
+      margin-bottom: 4px;
+      font-size: 13.2px;
+    }
+
+    .block-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .case-block.cut .block-list li::before {
+      color: var(--text-cut);
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      background: #edf2f7;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    /* Visual Diagrams inside Cases */
+    .visual-box {
+      border: 1px dashed #cbd5e1;
+      background: #fcfdff;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .visual-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .flow-node {
+      flex: 1;
+      min-width: 130px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 4px;
+      padding: 7px 9px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .flow-node strong {
+      display: block;
+      color: var(--primary);
+      font-size: 12.2px;
+      margin-bottom: 2px;
+    }
+
+    .flow-node.warn {
+      border-color: #fed7aa;
+      background: #fff7ed;
+    }
+
+    .flow-node.warn strong {
+      color: #9a3412;
+    }
+
+    .flow-node.safe {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    .flow-node.safe strong {
+      color: #166534;
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Heatmap for DiT 28 Blocks */
+    .zone-header {
+      display: grid;
+      grid-template-columns: 112px repeat(28, 1fr);
+      gap: 2px;
+      margin-bottom: 4px;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .zone-span-1 { grid-column: span 8; background: #e2e8f0; border-radius: 2px; padding: 2px 0; font-weight: 600; }
+    .zone-span-2 { grid-column: span 6; background: #dbeafe; border-radius: 2px; padding: 2px 0; font-weight: 600; color: var(--primary); }
+    .zone-span-3 { grid-column: span 5; background: #bfdbfe; border-radius: 2px; padding: 2px 0; font-weight: 600; color: var(--primary); }
+    .zone-span-4 { grid-column: span 4; background: #fef3c7; border-radius: 2px; padding: 2px 0; font-weight: 600; color: #92400e; }
+    .zone-span-5 { grid-column: span 5; background: #f1f5f9; border-radius: 2px; padding: 2px 0; font-weight: 600; }
+
+    .heat-row {
+      display: grid;
+      grid-template-columns: 112px repeat(28, 1fr);
+      gap: 2px;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+
+    .heat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-right: 6px;
+    }
+
+    .copy-btn {
+      font-size: 10.5px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--accent);
+      border-radius: 3px;
+      padding: 1px 5px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #eef4fa;
+    }
+
+    .heat-cell {
+      height: 16px;
+      border-radius: 2px;
+      font-size: 8.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .w-00 { background: #e5e7eb; color: #6b7280; }
+    .w-03 { background: #93c5fd; color: #1e3a5f; }
+    .w-04 { background: #60a5fa; color: #ffffff; }
+    .w-05 { background: #3b82f6; color: #ffffff; }
+    .w-08 { background: #2b5b84; color: #ffffff; }
+    .w-10 { background: #1e3a5f; color: #ffffff; }
+
+    /* Capability Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .matrix-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .matrix-action {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .matrix-evidence {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-top { flex-direction: column; }
+      .metrics-grid, .case-grid, .matrix-grid { grid-template-columns: 1fr; }
+      .zone-header, .heat-row { grid-template-columns: 92px repeat(28, 1fr); }
+      .heat-cell { font-size: 0; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 12px;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .hero, .case-card, .matrix-card {
+        box-shadow: none;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 首屏 -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-name">李俊熙</div>
+          <div class="hero-role">AI 产品经理 / 产品经理（2027 届应届生 · 大连海事大学 智能科学与技术）</div>
+        </div>
+        <button class="btn-print no-print" onclick="window.print()">导出 / 打印 PDF</button>
+      </div>
+
+      <div class="hero-pitch">
+        能从真实使用场景中识别硬件与交互约束、主动做需求减法，并借助 AI Agent 独立交付可运行产品的应届生。
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">26 Stars</div>
+          <div class="metric-label">SakuManga 开源仓库关注</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">581 次</div>
+          <div class="metric-label">GitHub Release 累计下载</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">306 次</div>
+          <div class="metric-label">Docker 镜像累计拉取</div>
+        </div>
+      </div>
+      <div class="metric-footnote">
+        * 以上数据自 SakuManga v2.0.0 正式对外开源起统计，截至 2026.12.02，来源：GitHub 项目页面（最新单版 5 天内 42 次下载 / 21 次拉取）。
+      </div>
+
+      <div class="hero-links">
+        <span>GitHub：<a href="https://github.com/yeonalbus" target="_blank">github.com/yeonalbus</a></span>
+        <span>产品主页：<a href="https://yeonalbus.github.io/SakuManga/" target="_blank">yeonalbus.github.io/SakuManga</a></span>
+        <span>邮箱：<a href="mailto:yeon.albus@gmail.com">yeon.albus@gmail.com</a></span>
+      </div>
+    </header>
+
+    <!-- 三张案例卡 -->
+    <div class="section-heading">
+      <span>核心产品与技术案例</span>
+      <span class="section-sub">问题 → 约束 → 决策与取舍 → 结果验证</span>
+    </div>
+
+    <!-- Case 1: SakuManga -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">01 · SakuManga — 自托管跨端数字画廊管理系统</div>
+        <div class="case-tag">0→1 独立产品 · 已开源上线（2026.08 – 至今）</div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-block">
+          <div class="block-label">01 问题</div>
+          <div class="block-text">现有 Web 端媒体管理器交互笨重，桌面端又绑定单机无法集中托管；大批量下载时网络波动易导致整批失败，长期不更新的订阅条目还会持续浪费轮询配额。</div>
+        </div>
+        <div class="case-block">
+          <div class="block-label">02 约束</div>
+          <div class="block-text">单人业余开发精力与自托管轻量架构限制；批量重试若盲目切换代理或重复提交解锁请求，会造成高额无效开销与任务队列雪崩。</div>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">03 我的决策</div>
+          <ul class="block-list">
+            <li><strong>双库联动与旧化降频</strong>：设计在线/本地双库联动与书签增量订阅更新，对超 1 年未更新条目自动降频（旧化）以节省配额；基于阅读频次与库藏分布统计标签偏好，允许用户调节随机探索比例，避免推荐长期集中在少数高频标签。</li>
+            <li><strong>批量下载兜底与熔断</strong>：落地“任务—节点绑定”持久化存储，失败时不立刻标错，而是阻塞队列并用只读请求探测按延迟排序的前 5 个节点；连续 3 次网络类错误则判定代理组失效并熔断队列。</li>
+          </ul>
+        </div>
+        <div class="case-block full cut">
+          <div class="block-label">砍掉了什么（需求减法与方案纠偏）</div>
+          <ul class="block-list">
+            <li><strong>砍掉 AI 生造的 <code>group</code> 分组层级</strong>：写书签方案时发现 AI 引入的分组概念扭曲了“单条书签独立配置”的本意，果断删掉整套分组抽象，防止后续逻辑歧义。</li>
+            <li><strong>砍掉冗余建表与无上限置顶</strong>：侧栏置顶书签硬性上限 5 条；锚点去重只做即时字段比对，不额外建表落库。</li>
+            <li><strong>砍掉全节点遍历并推翻自己早期误判</strong>：限定每次最多探测前 5 个节点，且推翻自己最初“节点绑定只存内存”的决定改为数据库持久化，保障大批量重试不丢绑定。</li>
+          </ul>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">04 结果与验证</div>
+          <div class="block-text">交付单文件桌面端与多架构 Docker（<code>amd64</code> / <code>arm64</code>）部署形态并上线产品主页；自 v2.0.0 正式对外开源以来获得 <strong>GitHub 26 Stars</strong>，累计 Release 下载 <strong>581 次</strong>、Docker 镜像拉取 <strong>306 次</strong>（截至 2026.12.02）。</div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-title"><span>机制示意：大批量下载兜底探测与熔断链路</span><span>避免无效重试开销</span></div>
+        <div class="flow-row">
+          <div class="flow-node"><strong>正常解锁下载</strong>持久化记录任务与节点绑定</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node warn"><strong>请求失败</strong>阻塞队列，不立刻标错</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><strong>只读探测前 5 节点</strong>仅 GET 报价不提交，按延迟试探</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node safe"><strong>恢复或熔断</strong>找到可用节点恢复；连错 3 次全队熔断</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 2: SakuGame -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">02 · SakuGame — 本地 / NAS 混合存储管理工具</div>
+        <div class="case-tag">内部 MVP 1.0–2.1 → 软件 0.3.0（2026.11 – 至今）</div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-block">
+          <div class="block-label">01 问题</div>
+          <div class="block-text">大型文件存放在 NAS 机械盘上直接运行卡顿，全放本地 SSD 又容量吃紧；手动整包来回拷贝既繁琐，又容易在覆盖回写时误改总仓原始文件。</div>
+        </div>
+        <div class="case-block">
+          <div class="block-label">02 约束</div>
+          <div class="block-text">NAS HDD 随机寻道是物理瓶颈（升级网口无法消除）；本地 SSD 剩余 1.7 TB / 缓存池配额 400 GB；机器无法自动区分“有效新增存档”与“外部临时垃圾”。</div>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">03 我的决策</div>
+          <ul class="block-list">
+            <li><strong>混合存储与安全回写</strong>：设计“NAS 两层总仓建档 + 本地 400 GB 缓存池自适应搬运（32 通道，回写优先）+ 存档与新增文件差异回写（不覆盖原仓）”，在目标路径未配置或不可达时强制报错回滚，绝不静默丢档。</li>
+            <li><strong>AI 辅助开发规范</strong>：建立“本人负责需求文档、HTML 交互原型、实机验收与发版决策，AI Agent 负责编码、单测与技术文档”的双轨流程，通过目录读写隔离与每轮版本简报保证可追溯。</li>
+          </ul>
+        </div>
+        <div class="case-block full cut">
+          <div class="block-label">砍掉了什么（主动废止原 MVP v3 自动淘汰路线）</div>
+          <ul class="block-list">
+            <li><strong>砍掉“池满自动淘汰”</strong>：实测 400 GB 缓存池满并非高频事件，且新增文件必须人工确认去留，自动淘汰只会把待确认任务堆成负担。</li>
+            <li><strong>砍掉“退出后后台进程巡检”</strong>：改用对比 <code>上次启动时间 &gt; 入库时间</code> 判断是否存在未回写变更，零后台开销解决状态提示。</li>
+            <li><strong>砍掉“压缩包直接搬运”</strong>：复杂度高且易出错，直接降级为提示用户在仓库解压后再扫描。</li>
+          </ul>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">04 结果与验证</div>
+          <div class="block-text">按内部 MVP 方案完成 4 轮迭代（<code>1.0</code> 扫描建档 → <code>1.1</code> 两层仓库与版本管理 → <code>2.0</code> 缓存池搬运 → <code>2.1</code> 差异回写），跑通不依赖任何外部网络服务的离线本地最小可用链路，现转入软件版本 <code>0.3.0</code> 持续迭代。</div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-title"><span>架构示意：NAS 总仓 ↔ 本地 SSD 缓存池差异回写闭环</span><span>不覆盖原仓 · 绝不静默丢档</span></div>
+        <div class="flow-row">
+          <div class="flow-node"><strong>NAS HDD 总仓</strong>两层结构建档，只读保护原文件</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><strong>400GB 本地 SSD 池</strong>32 通道自适应搬运，本地高速启动</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node warn"><strong>差异检测与人工勾选</strong>hash + mtime 比对，用户确认新增项</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node safe"><strong>差异回写与清理</strong>写入变更目录；路径异常强制回滚</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 3: DiT LoRA -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">03 · DiT 架构文生图模型 LoRA 分层可控性实验与调优</div>
+        <div class="case-tag">AIGC 模型评测与调参（2026.07）</div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-block">
+          <div class="block-label">01 问题</div>
+          <div class="block-text">开源文生图模型（Anima / DiT 架构）在多 LoRA 组合生图时，容易出现角色特征混杂、风格与物体语义相互干扰的问题，导致出图不可控。</div>
+        </div>
+        <div class="case-block">
+          <div class="block-label">02 约束</div>
+          <div class="block-text">DiT 在物理结构上没有 U-Net 的多分辨率缩放与跳跃连接，传统单层开关思路失效；单张生图耗时高，需要在可控算力内完成多组对照验证。</div>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">03 我的决策</div>
+          <ul class="block-list">
+            <li><strong>126 组对照盲测 + 源码定位</strong>：设计七类组合 126 组对照盲测归纳现象；进一步查阅 Cosmos 官方训练源码（<code>checkpointer.py</code>），确认 28 层 Block 在物理结构上完全同质化，功能分化来自收敛倾向及上下游层级的相互制约（对冲）。</li>
+            <li><strong>重构 5 个功能区与子层调参</strong>：将社区原有的 7 类静态划分调整为 5 个功能区，输出 4 类常用权重预设，并针对双人同框语义污染给出 <code>Cross/Self-Attn</code> 与 <code>MLP</code> 子层降权方案。</li>
+          </ul>
+        </div>
+        <div class="case-block full cut">
+          <div class="block-label">砍掉了什么（实验路线收敛与止损）</div>
+          <ul class="block-list">
+            <li><strong>放弃“28 层逐一微调”路线</strong>：首轮测试证实单层开关对画风与整体影响甚微后，直接转向区间组合盲测，节省大量无效跑图时间。</li>
+            <li><strong>放弃深挖 <code>adaLN_*</code> 三个自适应子层</strong>：首轮对比未发现对画面产生显著影响后及时止损，集中资源验证 <code>Cross/Self-Attn</code> 与 <code>MLP</code>。</li>
+            <li><strong>推翻社区“7 类静态分区”</strong>：实测发现下游层可压制上游姿态崩坏，因此合并冗余边界并明确标注各区存在重叠。</li>
+          </ul>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">04 结果与验证</div>
+          <div class="block-text">将实验数据、源码依据与 4 套可直接复用的 28 层权值预设整理为两篇实测技术文章，公开发表于开源社区供创作者复用。</div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-title">
+          <span>可视化成果：Anima DiT 28 层 Block（B00–B27）5 大功能区权值预设</span>
+          <span>数值越高代表该层 LoRA 注入越强</span>
+        </div>
+        <div class="zone-header">
+          <div style="text-align:left; font-weight:700;">预设类别</div>
+          <div class="zone-span-1">B00–07 环境/构图</div>
+          <div class="zone-span-2">B08–13 语义对齐</div>
+          <div class="zone-span-3">B14–18 几何塑形</div>
+          <div class="zone-span-4">B19–22 材质光影</div>
+          <div class="zone-span-5">B23–27 去噪收尾</div>
+        </div>
+        <div id="heatmap-rows"></div>
+      </div>
+    </article>
+
+    <!-- 能力矩阵 -->
+    <div class="section-heading">
+      <span>能力矩阵（动作 + 证据）</span>
+      <span class="section-sub">每项能力均对应已交付的实物或公开记录</span>
+    </div>
+
+    <section class="matrix-grid">
+      <div class="matrix-card">
+        <div class="matrix-action">1. 从硬件与交互约束出发做需求减法</div>
+        <div class="matrix-evidence">在 SakuGame 中基于 SSD/HDD 寻道瓶颈与人工确认成本，果断砍掉“池满自动淘汰”与“后台进程巡检”，用时间戳比对零成本替代；在 SakuManga 中砍掉 AI 生造的 <code>group</code> 概念并收敛置顶上限。</div>
+      </div>
+      <div class="matrix-card">
+        <div class="matrix-action">2. 驱动 AI Agent 完成可运行产品交付</div>
+        <div class="matrix-evidence">独立编写 HTML 交互原型、MVP 路线图与目录读写隔离规范，驱动 AI Coding Agent 交付 SakuManga（26 Stars / 581 次 Release 下载 / 306 次 Docker 拉取）与 SakuGame（离线本地最小可用链路）。</div>
+      </div>
+      <div class="matrix-card">
+        <div class="matrix-action">3. 定位模型底层边界并输出调参方案</div>
+        <div class="matrix-evidence">通过 126 组盲测与阅读 Cosmos 源码（<code>checkpointer.py</code>），定位 DiT 28 层 Block 同质化与对冲现象，重划 5 个功能区并输出 4 套权重预设，两篇实测文章公开发表于开源社区。</div>
+      </div>
+      <div class="matrix-card">
+        <div class="matrix-action">4. 跨端自托管部署与跨模态竞赛落地</div>
+        <div class="matrix-evidence">在个人主机上完成 Nginx 反向代理、域名解析、HTTPS 证书与 Tailscale 组网部署验证；在 VR 博物馆项目中独立落地 2D/3D 绘画交互并串联 Kimi API 生成 3D 衣物贴图，获睿抗创新赛道国家一等奖。</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      李俊熙 · 产品作品集 ｜ GitHub: github.com/yeonalbus ｜ 邮箱: yeon.albus@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const presets = [
+        {
+          name: "角色 / 服饰",
+          weights: [0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3, 0.5,0.5,0.5,0.5,0.5,0.5, 1.0,1.0,1.0,1.0,1.0, 0.8,0.8,0.8,0.8, 0.0,0.0,0.0,0.0,0.0]
+        },
+        {
+          name: "纯姿态 / 动作",
+          weights: [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0, 1.0,1.0,1.0,1.0,1.0,1.0, 0.4,0.4,0.4,0.4,0.4, 0.0,0.0,0.0,0.0, 0.0,0.0,0.0,0.0,0.0]
+        },
+        {
+          name: "光影 / 氛围",
+          weights: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5, 0.0,0.0,0.0,0.0,0.0,0.0, 0.0,0.0,0.0,0.0,0.0, 1.0,1.0,1.0,1.0, 0.4,0.4,0.4,0.4,0.4]
+        },
+        {
+          name: "画风类",
+          weights: [0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4, 0.0,0.0,0.0,0.0,0.0,0.0, 0.0,0.8,0.8,0.8,0.8, 1.0,1.0,1.0,1.0, 0.4,0.4,0.4,0.4,0.4]
+        }
+      ];
+
+      function cls(v) {
+        if (v === 0) return "w-00";
+        if (v <= 0.3) return "w-03";
+        if (v <= 0.4) return "w-04";
+        if (v <= 0.5) return "w-05";
+        if (v <= 0.8) return "w-08";
+        return "w-10";
+      }
+
+      const container = document.getElementById("heatmap-rows");
+      presets.forEach(function (p) {
+        const row = document.createElement("div");
+        row.className = "heat-row";
+
+        const label = document.createElement("div");
+        label.className = "heat-label";
+        const span = document.createElement("span");
+        span.textContent = p.name;
+        const btn = document.createElement("button");
+        btn.className = "copy-btn no-print";
+        btn.textContent = "复制";
+        btn.title = "复制 28 层权值序列";
+        btn.onclick = function () {
+          const text = p.weights.map(function (n) { return n.toFixed(1); }).join(",");
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "已复制";
+              setTimeout(function () { btn.textContent = "复制"; }, 1200);
+            });
+          }
+        };
+        label.appendChild(span);
+        label.appendChild(btn);
+        row.appendChild(label);
+
+        p.weights.forEach(function (w, idx) {
+          const cell = document.createElement("div");
+          cell.className = "heat-cell " + cls(w);
+          cell.title = "B" + (idx < 10 ? "0" + idx : idx) + ": " + w.toFixed(1);
+          cell.textContent = w === 0 ? "0" : (w === 1 ? "1" : w.toFixed(1).slice(1));
+          row.appendChild(cell);
+        });
+
+        container.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>
