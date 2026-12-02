@@ -472,6 +472,10 @@
       .heat-cell { font-size: 0; }
     }
 
+    .only-print {
+      display: none;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -485,8 +489,19 @@
       .hero, .case-card, .matrix-card {
         box-shadow: none;
       }
+      .case-card, .matrix-card {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+      .case-block, .visual-box, .case-header, .matrix-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
       .no-print {
         display: none !important;
+      }
+      .only-print {
+        display: inline !important;
       }
     }
   </style>
@@ -529,6 +544,7 @@
         <span>GitHub：<a href="https://github.com/yeonalbus" target="_blank">github.com/yeonalbus</a></span>
         <span>产品主页：<a href="https://yeonalbus.github.io/SakuManga/" target="_blank">yeonalbus.github.io/SakuManga</a></span>
         <span>邮箱：<a href="mailto:yeon.albus@gmail.com">yeon.albus@gmail.com</a></span>
+        <span class="only-print">电话：13568397543</span>
       </div>
     </header>
 
@@ -659,7 +675,7 @@
         <div class="case-block full">
           <div class="block-label">03 我的决策</div>
           <ul class="block-list">
-            <li><strong>126 组对照盲测 + 源码定位</strong>：设计七类组合 126 组对照盲测归纳现象；进一步查阅 Cosmos 官方训练源码（<code>checkpointer.py</code>），确认 28 层 Block 在物理结构上完全同质化，功能分化来自收敛倾向及上下游层级的相互制约（对冲）。</li>
+            <li><strong>126 组对照盲测 + 源码定位</strong>：基于社区原有 7 类静态分区设计 126 组对照盲测归纳现象；进一步查阅 Cosmos 官方训练源码（<code>checkpointer.py</code>），确认 28 层 Block 在物理结构上完全同质化，功能分化来自收敛倾向及上下游层级的相互制约（对冲）。</li>
             <li><strong>重构 5 个功能区与子层调参</strong>：将社区原有的 7 类静态划分调整为 5 个功能区，输出 4 类常用权重预设，并针对双人同框语义污染给出 <code>Cross/Self-Attn</code> 与 <code>MLP</code> 子层降权方案。</li>
           </ul>
         </div>
@@ -720,7 +736,7 @@
     </section>
 
     <footer class="footer">
-      李俊熙 · 产品作品集 ｜ GitHub: github.com/yeonalbus ｜ 邮箱: yeon.albus@gmail.com
+      李俊熙 · 产品作品集 ｜ GitHub: github.com/yeonalbus ｜ 邮箱: yeon.albus@gmail.com<span class="only-print"> ｜ 电话: 13568397543</span>
     </footer>
   </div>
 
