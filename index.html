@@ -548,7 +548,7 @@
       </div>
     </header>
 
-    <!-- 三张案例卡 -->
+    <!-- 四张案例卡 -->
     <div class="section-heading">
       <span>核心产品与技术案例</span>
       <span class="section-sub">问题 → 约束 → 决策与取舍 → 结果验证</span>
@@ -710,6 +710,57 @@
       </div>
     </article>
 
+    <!-- Case 4: Character Identity Eval -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">04 · 二次元角色身份保真评测框架（character-identity）</div>
+        <div class="case-tag">AIGC 主观评测方法论 · 已开源（2026.10）</div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-block">
+          <div class="block-label">01 问题</div>
+          <div class="block-text">单立绘炼制角色 LoRA 缺乏客观保真判据，社区经验只列“固定/可变”要素却未解释原因与失败阈值；且生成者因强先验污染，单张自查失真、多张并列才发现身份崩坏。</div>
+        </div>
+        <div class="case-block">
+          <div class="block-label">02 约束</div>
+          <div class="block-text">角色身份保真是观察者依赖的主观判断（无先验人群只会做“找不同”而非身份归属）；单立绘训练集极度稀疏，直接套用“还原参考图全部细节”会导致过拟合。</div>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">03 我的决策</div>
+          <ul class="block-list">
+            <li><strong>双层认知模型与 5 档归属判据</strong>：将角色设计元素拆为“类别层（头饰/眼型/发型的几何构型）”与“个体层（配色/发色/非头部要素）”，区分“类别崩塌”与“个体转移”，定义原版 / 造型变体 / 身份变体 / 同类其他个体 / 类别外 5 档归属判定。</li>
+            <li><strong>13 条件剥离消融与偏置控制规程</strong>：设计先个体层、后类别层的剥离消融矩阵与 9 条可检验预言；强制固定问法（用“这是谁 / 哪张是 XXX”替代退化为外形比对的“是否同一人”），并按先验强度与知情度隔离“兜底”与“假唤醒”偏置。</li>
+          </ul>
+        </div>
+        <div class="case-block full cut">
+          <div class="block-label">砍掉了什么（研究边界收敛与反自嗨规则）</div>
+          <ul class="block-list">
+            <li><strong>制定证据降记规则，砍掉“自测即实测”</strong>：明确规定生成者本人施测一律降级为 <code>[个案]</code>，不做结论推广，待弱先验盲测人群复核后方可升回 <code>[实测]</code>。</li>
+            <li><strong>砍掉“干扰图（#14）”条件</strong>：论证在先验人群主实验中无法稳定构造“识 A 不识 B”的密闭候选集，强行插入干扰图测不出假唤醒，将其移出主矩阵并标注检验边界。</li>
+            <li><strong>拒绝直接平移三次元人脸判据</strong>：基于单立绘 IP-Adapter 失效实践，明确二次元五官随画风漂移、鼻部构型不承载身份信息，只借用三次元认知机制而不照搬技术判据。</li>
+          </ul>
+        </div>
+        <div class="case-block full">
+          <div class="block-label">04 结果与验证</div>
+          <div class="block-text">完成 13 条件（含 2×2 消融对照）单人隔 10 天重测自查，初步验证“发色剥离致个体转移而类别保留”“双剥与全剥之间存在兜底下界”等方向性线索；将完整理论、7 条验证方法论、9 条可检验预言与逐条件提示词整理开源至 GitHub：<a href="https://github.com/yeonalbus/character-identity" target="_blank" style="color: var(--accent); font-weight: 600;">github.com/yeonalbus/character-identity</a>。</div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-title"><span>评测闭环：单立绘角色身份保真剥离与偏置隔离规程</span><span>先剥个体层再剥类别层 · 证据按先验分级</span></div>
+        <div class="flow-row">
+          <div class="flow-node"><strong>先验人群分层</strong>强/弱先验与盲测隔离，固定“这是谁”问法</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node"><strong>先剥个体层</strong>剥离配色/发色/非头部要素，测个体转移</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node warn"><strong>再剥类别层</strong>剥离头饰/眼型/发型构型，测类别崩塌点</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node safe"><strong>5 档归属 + 证据降记</strong>记录归属档，生成者自测降记为个案</div>
+        </div>
+      </div>
+    </article>
+
     <!-- 能力矩阵 -->
     <div class="section-heading">
       <span>能力矩阵（动作 + 证据）</span>
@@ -726,8 +777,8 @@
         <div class="matrix-evidence">独立编写 HTML 交互原型、MVP 路线图与目录读写隔离规范，驱动 AI Coding Agent 交付 SakuManga（26 Stars / 581 次 Release 下载 / 306 次 Docker 拉取）与 SakuGame（离线本地最小可用链路）。</div>
       </div>
       <div class="matrix-card">
-        <div class="matrix-action">3. 定位模型底层边界并输出调参方案</div>
-        <div class="matrix-evidence">通过 126 组盲测与阅读 Cosmos 源码（<code>checkpointer.py</code>），定位 DiT 28 层 Block 同质化与对冲现象，重划 5 个功能区并输出 4 套权重预设，两篇实测文章公开发表于开源社区。</div>
+        <div class="matrix-action">3. 定位模型底层边界并建立主观评测规程</div>
+        <div class="matrix-evidence">通过 126 组盲测与阅读 Cosmos 源码（<code>checkpointer.py</code>），定位 DiT 28 层 Block 同质化与对冲现象并重划 5 个功能区；针对单立绘 LoRA 构建“类别层/个体层”双层认知模型与 13 条件剥离消融评测规程（开源于 <code>character-identity</code>）。</div>
       </div>
       <div class="matrix-card">
         <div class="matrix-action">4. 跨端自托管部署与跨模态竞赛落地</div>
